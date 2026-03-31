@@ -159,7 +159,8 @@ function Dashboard() {
     }
   };
 
-  useEffect(() => { fetchFoods(); }, []);
+// eslint-disable-next-line react-hooks/exhaustive-deps
+useEffect(() => { fetchFoods(); }, []);  
 
   const claimFood = async (id) => {
     try {
