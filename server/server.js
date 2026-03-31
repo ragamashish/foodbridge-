@@ -9,7 +9,13 @@ const app = express();
 
 // ===== Middlewares =====
 app.use(express.json());
-app.use(cors({ origin: "http://localhost:3000" }));
+app.use(cors({
+  origin: [
+    "http://localhost:3000",
+    "https://foodbridge-rvz8-kbukuyitc-ashish25.vercel.app"
+  ],
+  credentials: true
+}));
 
 // ===== Routes =====
 const authRoutes = require("./routes/authRoutes");
@@ -26,7 +32,7 @@ mongoose
   .connect(process.env.MONGO_URI)
   .then(async () => {
     console.log("✅ Connected to MongoDB");
-    await createDemoUsers(); // Demo users created AFTER DB connected
+    await createDemoUsers();
   })
   .catch((err) => console.error("MongoDB connection error:", err.message));
 
