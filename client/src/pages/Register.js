@@ -166,7 +166,7 @@ function Register() {
       const payload = { name, email, password, role, phone, location };
       console.log("Registering with:", payload);
 
-      const res = await axios.post("http://localhost:5000/api/auth/register", payload);
+      const res = await axios.post("https://foodbridge-backend-lott.onrender.com/api/auth/register", payload);
       console.log("Register response:", res.data);
 
       alert("Registered successfully! Please login.");

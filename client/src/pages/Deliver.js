@@ -16,7 +16,7 @@ function Deliver() {
     try {
       const token = localStorage.getItem("token");
       await axios.post(
-        "http://localhost:5000/api/food/create",
+        "https://foodbridge-backend-lott.onrender.com/api/food/create",
         { foodName, quantity, location },
         { headers: { Authorization: `Bearer ${token}` } }
       );

@@ -148,7 +148,7 @@ function Dashboard() {
 
   const fetchFoods = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/food", {
+      const res = await axios.get("https://foodbridge-backend-lott.onrender.com/api/food", {
         headers: { Authorization: `Bearer ${token}` },
       });
       setFoods(res.data);
@@ -163,21 +163,21 @@ function Dashboard() {
 
   const claimFood = async (id) => {
     try {
-      await axios.patch(`http://localhost:5000/api/food/claim/${id}`, {}, { headers: { Authorization: `Bearer ${token}` } });
+      await axios.patch(`https://foodbridge-backend-lott.onrender.com/api/food/claim/${id}`, {}, { headers: { Authorization: `Bearer ${token}` } });
       setFoods((prev) => prev.map((f) => f._id === id ? { ...f, status: "claimed", claimedBy: { _id: userId } } : f));
     } catch (err) { alert(err.response?.data?.message || "Error claiming food"); }
   };
 
   const pickupFood = async (id) => {
     try {
-      await axios.patch(`http://localhost:5000/api/food/pickup/${id}`, {}, { headers: { Authorization: `Bearer ${token}` } });
+      await axios.patch(`https://foodbridge-backend-lott.onrender.com/api/food/pickup/${id}`, {}, { headers: { Authorization: `Bearer ${token}` } });
       setFoods((prev) => prev.map((f) => f._id === id ? { ...f, status: "picked" } : f));
     } catch (err) { alert(err.response?.data?.message || "Error picking up food"); }
   };
 
   const deliverFood = async (id) => {
     try {
-      await axios.patch(`http://localhost:5000/api/food/deliver/${id}`, {}, { headers: { Authorization: `Bearer ${token}` } });
+      await axios.patch(`https://foodbridge-backend-lott.onrender.com/api/food/deliver/${id}`, {}, { headers: { Authorization: `Bearer ${token}` } });
       setFoods((prev) => prev.map((f) => f._id === id ? { ...f, status: "delivered" } : f));
     } catch (err) { alert(err.response?.data?.message || "Error delivering food"); }
   };

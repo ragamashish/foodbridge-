@@ -148,7 +148,7 @@ function AddFood() {
     setLoading(true);
     try {
       const res = await axios.post(
-        "http://localhost:5000/api/food",
+        "https://foodbridge-backend-lott.onrender.com/api/food",
         { name, quantity, place },
         { headers: { Authorization: `Bearer ${token}` } }
       );
