@@ -12,6 +12,7 @@ app.use(express.json());
 app.use(cors({
   origin: [
     "http://localhost:3000",
+    "https://foodbridge-rvz8.vercel.app",
     "https://foodbridge-rvz8-kbukuyitc-ashish25.vercel.app"
   ],
   credentials: true
